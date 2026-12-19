@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme {
+  --color-charred: #140f0c;
+  --color-spice-dark: #1d1510;
+  --color-spice-elevated: #261c15;
+  --color-spice-border: #3a2b20;
+  --color-cream: #f7f1e6;
+  --color-cream-surface: #efe6d7;
+  --color-cream-border: #d9cbb6;
+  --color-ink: #1b130e;
+  --color-ink-muted: #5c4a3c;
+  --color-ink-light: #f6efe4;
+  --color-ink-light-muted: #cbbba6;
+  --color-terracotta: #8f3418;
+  --color-terracotta-hover: #732811;
+  --color-terracotta-soft: #b84a27;
+  --color-saffron: #e5a93b;
+  --color-saffron-hover: #cf9428;
+  --color-cardamom: #2f5134;
+  --color-cardamom-light: #96b88d;
+
+  --font-display: "Fraunces", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-charred);
+    color: var(--color-ink-light);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  /* Optical compensation for light text on dark backgrounds */
+  .on-dark {
+    letter-spacing: 0.008em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-saffron);
+    outline-offset: 3px;
+  }
+}
+
+/* Understated repeating Lamu-door & Somali weaving diamond motif */
+.lattice-band-dark {
+  background-image: url("data:image/svg+xml,%3Csvg width='40' height='12' viewBox='0 0 40 12' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 6L6 1L12 6L6 11Z M20 6L26 1L32 6L26 11Z M12 6H20 M32 6H40' fill='none' stroke='%23E5A93B' stroke-opacity='0.28' stroke-width='0.9'/%3E%3Ccircle cx='6' cy='6' r='1' fill='%23E5A93B' fill-opacity='0.35'/%3E%3Ccircle cx='26' cy='6' r='1' fill='%23E5A93B' fill-opacity='0.35'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: center;
+  height: 12px;
+}
+
+.lattice-band-light {
+  background-image: url("data:image/svg+xml,%3Csvg width='40' height='12' viewBox='0 0 40 12' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 6L6 1L12 6L6 11Z M20 6L26 1L32 6L26 11Z M12 6H20 M32 6H40' fill='none' stroke='%238F3418' stroke-opacity='0.26' stroke-width='0.9'/%3E%3Ccircle cx='6' cy='6' r='1' fill='%238F3418' fill-opacity='0.3'/%3E%3Ccircle cx='26' cy='6' r='1' fill='%238F3418' fill-opacity='0.3'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: center;
+  height: 12px;
+}
+
+/* Soft subtle scroll reveal — respects reduced motion */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 550ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 550ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal,
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}

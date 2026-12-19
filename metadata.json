@@ -1,0 +1,6 @@
+{
+  "name": "Kiki's Kitchen",
+  "description": "Swahili and Somali cuisine restaurant in Kitengela, next to Nairobi Women's Hospital. Coast to Horn, on one table.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
