@@ -176,21 +176,21 @@ export const REVIEWS: ReviewItem[] = [
   {
     id: 'rev-1',
     quote:
-      "My wife was admitted next door at Nairobi Women's Hospital for three days. Kiki's became our calm sanctuary, with warm Somali shaah at dawn, generous suqaar at night, and staff who truly looked after us.",
+      "My wife was admitted next door at Nairobi Women's Hospital for three days. Kiki's became our calm sanctuary, with Tea Masala at dawn, Chicken Biryani at night, and staff who truly looked after us.",
     author: 'David Mwangi',
     context: 'Hospital visitor · Kitengela',
   },
   {
     id: 'rev-2',
     quote:
-      "Finding proper Samaki wa Kupaka and authentic Bariis Iskukaris in the same kitchen without driving into town feels like a gift. The rice is always fluffy and you can smell the cardamom the moment you walk in.",
+      "Finding Chicken Biryani and Beef Pilau in the same kitchen without driving into town feels like a gift. The rice is always fluffy and you can smell the cardamom the moment you walk in.",
     author: 'Amina Hassan',
     context: 'Regular guest · Syokimau',
   },
   {
     id: 'rev-3',
     quote:
-      'Between long shifts we call ahead on WhatsApp and pick up hot mishkaki with chapati in ten minutes. Consistently well-spiced, generous portions, and genuinely welcoming.',
+      'Between long shifts we call ahead on WhatsApp and pick up Shawarma with Chips Masala in ten minutes. Consistently well-spiced, generous portions, and genuinely welcoming.',
     author: 'Dr. Grace Otieno',
     context: 'Local clinician · Kitengela',
   },
