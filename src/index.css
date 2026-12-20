@@ -73,7 +73,7 @@
   height: 12px;
 }
 
-/* Soft subtle scroll reveal — respects reduced motion */
+/* Soft subtle scroll reveal, respects reduced motion */
 .reveal {
   opacity: 0;
   transform: translateY(16px);

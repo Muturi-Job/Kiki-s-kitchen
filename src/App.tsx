@@ -7,7 +7,6 @@ import {MobileStickyBar} from './components/MobileStickyBar';
 import {Navbar} from './components/Navbar';
 import {OrderLine, ReservationDrawer} from './components/ReservationDrawer';
 import {SignatureDishes} from './components/SignatureDishes';
-import {Story} from './components/Story';
 import {TwoKitchens} from './components/TwoKitchens';
 import {VisitUs} from './components/VisitUs';
 import {DishItem} from './data/restaurant';
@@ -92,7 +91,7 @@ export default function App() {
   const totalItems = orderLines.reduce((sum, line) => sum + line.quantity, 0);
 
   return (
-    <div className="min-h-screen bg-charred text-ink-light">
+    <div id="top" className="min-h-screen bg-charred text-ink-light">
       {/* Keyboard skip link */}
       <a
         href="#dishes"
@@ -112,7 +111,6 @@ export default function App() {
           onOpenReserve={handleOpenReserve}
           orderCount={totalItems}
         />
-        <Story />
         <GalleryAndReviews />
         <VisitUs onOpenReserve={handleOpenReserve} />
       </main>

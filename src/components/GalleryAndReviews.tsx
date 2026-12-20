@@ -46,13 +46,13 @@ export function GalleryAndReviews() {
         <div className="reveal flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="on-dark text-sm font-medium text-saffron">
-              From the table &amp; dining room
+              Inside Kiki's Kitchen
             </p>
             <h2
               id="gallery-heading"
               className="mt-2 font-display text-[clamp(2rem,3.6vw,3rem)] leading-[1.12] font-semibold tracking-[-0.02em] text-ink-light"
             >
-              Warm light, rising steam
+              The restaurant
             </h2>
           </div>
           <p className="on-dark text-sm text-ink-light-muted">
@@ -60,56 +60,30 @@ export function GalleryAndReviews() {
           </p>
         </div>
 
-        {/* Masonry-style editorial grid */}
-        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12 lg:gap-5">
-          {/* Tall portrait dining room */}
-          <figure className="reveal group relative overflow-hidden rounded-sm bg-spice-elevated lg:col-span-4 lg:row-span-2">
-            <button
-              type="button"
-              onClick={() => setLightboxIdx(0)}
-              className="block h-full w-full text-left focus-visible:outline-offset-[-3px]"
-              aria-label={`Open gallery image: ${GALLERY_ITEMS[0].caption}`}
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+          {GALLERY_ITEMS.map((item, index) => (
+            <figure
+              key={item.id}
+              className="reveal group relative overflow-hidden rounded-sm bg-spice-elevated"
+              style={{transitionDelay: `${index * 50}ms`}}
             >
-              <SafeImage
-                src={GALLERY_ITEMS[0].image}
-                alt={GALLERY_ITEMS[0].alt}
-                className="aspect-[3/4] h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] lg:aspect-auto"
-              />
-              <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charred/90 via-charred/45 to-transparent p-4 pt-12 text-xs leading-relaxed text-ink-light sm:text-sm">
-                {GALLERY_ITEMS[0].caption}
-              </figcaption>
-            </button>
-          </figure>
-
-          {/* 4 landscape food photographs */}
-          {GALLERY_ITEMS.slice(1).map((item, i) => {
-            const actualIndex = i + 1;
-            const spanClass =
-              i === 0 || i === 3 ? 'lg:col-span-4' : 'lg:col-span-4';
-            return (
-              <figure
-                key={item.id}
-                className={`reveal group relative overflow-hidden rounded-sm bg-spice-elevated ${spanClass}`}
-                style={{transitionDelay: `${actualIndex * 50}ms`}}
+              <button
+                type="button"
+                onClick={() => setLightboxIdx(index)}
+                className="block h-full w-full text-left focus-visible:outline-offset-[-3px]"
+                aria-label={`Open gallery image: ${item.caption}`}
               >
-                <button
-                  type="button"
-                  onClick={() => setLightboxIdx(actualIndex)}
-                  className="block h-full w-full text-left focus-visible:outline-offset-[-3px]"
-                  aria-label={`Open gallery image: ${item.caption}`}
-                >
-                  <SafeImage
-                    src={item.image}
-                    alt={item.alt}
-                    className="aspect-[4/3] h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                  />
-                  <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charred/90 via-charred/40 to-transparent p-4 pt-10 text-xs leading-relaxed text-ink-light">
-                    {item.caption}
-                  </figcaption>
-                </button>
-              </figure>
-            );
-          })}
+                <SafeImage
+                  src={item.image}
+                  alt={item.alt}
+                  className="aspect-[3/4] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                />
+                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charred/90 via-charred/45 to-transparent p-4 pt-12 text-xs leading-relaxed text-ink-light sm:text-sm">
+                  {item.caption}
+                </figcaption>
+              </button>
+            </figure>
+          ))}
         </div>
 
         <GeometricDivider variant="dark" className="my-16 sm:my-20" />

@@ -2,7 +2,16 @@ import {useRef, useState} from 'react';
 import {Plus} from 'lucide-react';
 import {DishItem, formatKes, FULL_MENU, MenuCategory} from '../data/restaurant';
 
-const CATEGORIES: MenuCategory[] = ['Swahili', 'Somali', 'Drinks', 'Desserts'];
+const CATEGORIES: MenuCategory[] = [
+  'Fries Corner',
+  'Main Specials',
+  'Breakfast',
+  'Milkshakes',
+  'Platter',
+];
+
+const categoryId = (category: MenuCategory) =>
+  category.toLowerCase().replace(/\s+/g, '-');
 
 interface FullMenuProps {
   onAddDish: (dish: DishItem) => void;
@@ -11,10 +20,11 @@ interface FullMenuProps {
 }
 
 export function FullMenu({onAddDish, onOpenReserve, orderCount}: FullMenuProps) {
-  const [activeCategory, setActiveCategory] = useState<MenuCategory>('Swahili');
+  const [activeCategory, setActiveCategory] =
+    useState<MenuCategory>('Fries Corner');
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
-  const items = FULL_MENU.filter((item) => item.cuisine === activeCategory);
+  const items = FULL_MENU.filter((item) => item.category === activeCategory);
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, idx: number) => {
     let nextIdx = -1;
@@ -42,13 +52,13 @@ export function FullMenu({onAddDish, onOpenReserve, orderCount}: FullMenuProps) 
         <div className="reveal flex flex-col gap-6 border-b border-cream-border pb-8 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="text-sm font-medium text-terracotta">
-              Served fresh all day · 100% Halal kitchen
+              Kiki's Kitchen · Prices in Kenyan Shillings
             </p>
             <h2
               id="full-menu-heading"
               className="mt-2 font-display text-[clamp(2rem,3.6vw,3rem)] leading-[1.12] font-semibold tracking-[-0.02em] text-ink"
             >
-              The full menu
+              Our menu
             </h2>
           </div>
 
@@ -69,8 +79,8 @@ export function FullMenu({onAddDish, onOpenReserve, orderCount}: FullMenuProps) 
                   type="button"
                   role="tab"
                   aria-selected={selected}
-                  aria-controls={`panel-${category}`}
-                  id={`tab-${category}`}
+                  aria-controls={`panel-${categoryId(category)}`}
+                  id={`tab-${categoryId(category)}`}
                   tabIndex={selected ? 0 : -1}
                   onClick={() => setActiveCategory(category)}
                   onKeyDown={(e) => handleKeyDown(e, idx)}
@@ -90,8 +100,8 @@ export function FullMenu({onAddDish, onOpenReserve, orderCount}: FullMenuProps) 
         {/* Clean scannable two-column menu ledger */}
         <div
           role="tabpanel"
-          id={`panel-${activeCategory}`}
-          aria-labelledby={`tab-${activeCategory}`}
+          id={`panel-${categoryId(activeCategory)}`}
+          aria-labelledby={`tab-${categoryId(activeCategory)}`}
           className="mt-8 grid gap-x-12 md:grid-cols-2"
         >
           {items.map((item) => (
@@ -108,15 +118,14 @@ export function FullMenu({onAddDish, onOpenReserve, orderCount}: FullMenuProps) 
                     {formatKes(item.priceKes)}
                   </span>
                 </div>
-                <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">
-                  {item.description}
-                </p>
+                {item.description && (
+                  <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">
+                    {item.description}
+                  </p>
+                )}
               </div>
 
-              <div className="mt-3 flex items-center justify-between gap-4">
-                <span className="text-xs text-ink-muted">
-                  {item.note ?? item.cuisine}
-                </span>
+              <div className="mt-3 flex justify-end">
                 <button
                   type="button"
                   onClick={() => onAddDish(item)}
@@ -133,8 +142,8 @@ export function FullMenu({onAddDish, onOpenReserve, orderCount}: FullMenuProps) 
 
         <div className="mt-10 flex flex-col items-start justify-between gap-4 rounded-sm bg-cream-surface px-6 py-5 sm:flex-row sm:items-center">
           <p className="text-sm text-ink-muted">
-            Ordering for a family gathering, hospital ward team, or office lunch
-            in Kitengela? We pack generous hot trays with 45 minutes’ notice.
+            Add your menu choices to an order and send the details to us on
+            WhatsApp.
           </p>
           <button
             type="button"
@@ -146,9 +155,8 @@ export function FullMenu({onAddDish, onOpenReserve, orderCount}: FullMenuProps) 
         </div>
 
         <p className="mt-4 text-xs text-ink-muted">
-          Menu prices listed in Kenyan Shillings (KES) are indicative
-          placeholders and include VAT. Please confirm daily specials by phone
-          or WhatsApp.
+          Menu and prices are shown as provided by Kiki's Kitchen. Please
+          confirm availability when placing your order.
         </p>
       </div>
     </section>

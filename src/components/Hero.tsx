@@ -49,11 +49,11 @@ export function Hero({onOpenReserve}: HeroProps) {
       >
         <SafeImage
           src={ASSETS.hero}
-          alt="A generous Swahili and Somali feast at Kiki's Kitchen with steaming saffron biryani, charcoal-grilled mishkaki skewers, golden coconut fish curry, flaky chapati, cardamom pods, and candlelight on a dark wood table."
+          alt="A sharing platter of fries, meat, and sauces on a table inside Kiki's Kitchen."
           loading="eager"
           decoding="sync"
           fetchPriority="high"
-          className="h-full w-full object-cover object-[72%_center] sm:object-[68%_center]"
+          className="h-full w-full object-cover object-[center_72%]"
         />
       </div>
 
@@ -74,16 +74,15 @@ export function Hero({onOpenReserve}: HeroProps) {
           </p>
 
           <h1 className="mt-4 font-display text-[clamp(2.45rem,5.2vw,4.35rem)] leading-[1.06] font-semibold tracking-[-0.02em] text-ink-light">
-            Coast to Horn,
+            Good food,
             <span className="block italic font-normal text-cream">
-              on one table.
+              just like homemade.
             </span>
           </h1>
 
           <p className="on-dark mt-5 max-w-lg text-base leading-relaxed text-ink-light-muted sm:text-[17px]">
-            Charcoal smoke, green cardamom, pressed coconut, and slow-simmered
-            saffron rice. Authentic Swahili and Somali cooking in Kitengela,
-            right next to Nairobi Women’s Hospital.
+            Explore fries, biryani and pilau specials, breakfast, milkshakes,
+            and sharing platters at Kiki’s Kitchen in Kitengela.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">

@@ -1,5 +1,5 @@
 import {useEffect, useState} from 'react';
-import {RESTAURANT} from '../data/restaurant';
+import {ASSETS, RESTAURANT} from '../data/restaurant';
 
 interface NavbarProps {
   orderCount: number;
@@ -7,9 +7,9 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
-  {label: 'Dishes', href: '#dishes'},
+  {label: 'Highlights', href: '#dishes'},
   {label: 'Menu', href: '#menu'},
-  {label: 'Story', href: '#story'},
+  {label: 'Inside', href: '#gallery'},
   {label: 'Visit', href: '#visit'},
 ] as const;
 
@@ -32,12 +32,17 @@ export function Navbar({orderCount, onOpenReserve}: NavbarProps) {
       }`}
     >
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-8 px-4 sm:px-6 lg:h-[72px] lg:px-8">
-        {/* Zone 1: Single text element wordmark */}
         <a
           href="#top"
-          className="font-display text-xl font-semibold tracking-tight text-ink-light whitespace-nowrap shrink-0 sm:text-2xl"
+          aria-label={`${RESTAURANT.name} home`}
+          className="flex shrink-0 items-center gap-2.5 font-display text-lg font-semibold tracking-tight text-ink-light whitespace-nowrap sm:text-xl"
         >
-          {RESTAURANT.name}
+          <img
+            src={ASSETS.logo}
+            alt=""
+            className="h-10 w-10 rounded-full bg-white object-cover ring-2 ring-saffron/70 sm:h-12 sm:w-12"
+          />
+          <span>{RESTAURANT.name}</span>
         </a>
 
         {/* Zone 2: 4 clean single-line text links */}

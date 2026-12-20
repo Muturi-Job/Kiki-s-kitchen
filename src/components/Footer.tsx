@@ -55,7 +55,7 @@ export function Footer({onOpenReserve}: FooterProps) {
             <ul className="mt-3 space-y-2.5 text-sm text-ink-light-muted">
               <li>
                 <a href="#dishes" className="transition-colors hover:text-ink-light">
-                  Signature Dishes
+                  Menu Highlights
                 </a>
               </li>
               <li>
@@ -64,13 +64,13 @@ export function Footer({onOpenReserve}: FooterProps) {
                 </a>
               </li>
               <li>
-                <a href="#story" className="transition-colors hover:text-ink-light">
-                  Our Story
+                <a href="#gallery" className="transition-colors hover:text-ink-light">
+                  Inside the Restaurant
                 </a>
               </li>
               <li>
-                <a href="#gallery" className="transition-colors hover:text-ink-light">
-                  Gallery &amp; Reviews
+                <a href="#reviews" className="transition-colors hover:text-ink-light">
+                  Guest Reviews
                 </a>
               </li>
             </ul>
